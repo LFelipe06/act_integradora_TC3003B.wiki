@@ -15,10 +15,10 @@ El sistema busca aplicar técnicas avanzadas de paralelización combinando OpenM
 <table>
 <tr>
   <td width="350px">
-    <img src="https://github.com/user-attachments/assets/fe83298a-7621-4ff4-9808-4db5694ff1c6" width="330">
+    <img src="https://github.com/user-attachments/assets/fe83298a-7621-4ff4-9808-4db5694ff1c6" width="400">
   </td>
   <td width="350px">
-    <img src="https://github.com/user-attachments/assets/d8412be6-1065-4843-b458-c5279594a855" width="330">
+    <img src="https://github.com/user-attachments/assets/d8412be6-1065-4843-b458-c5279594a855" width="400">
   </td>
 </tr>
 <tr>

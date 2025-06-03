@@ -19,11 +19,11 @@ Cada nodo procesa un subconjunto de las imágenes, y dentro de cada nodo, los hi
 
 <table>
 <tr>
-<td width="370px">
-  <img src="https://github.com/user-attachments/assets/1c4a38e6-6352-4c80-b924-95358ddc0162" width="350">
-</td>
 <td>
   Este sistema no sólo busca ser funcional y eficiente, sino también didáctico, permitiendo comprender en la práctica cómo se integran conceptos de computación paralela y distribuida en un entorno real, desde el nivel de red hasta la interfaz de usuario final.
+</td>
+<td width="330px">
+  <img src="https://github.com/user-attachments/assets/1c4a38e6-6352-4c80-b924-95358ddc0162" width="350">
 </td>
 </tr>
 </table>

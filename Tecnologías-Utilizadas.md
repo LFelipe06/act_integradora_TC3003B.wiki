@@ -1,5 +1,3 @@
-# Tecnologías Utilizadas
-
 El sistema está construido a partir de una arquitectura modular y distribuida que combina herramientas de bajo nivel para procesamiento intensivo con tecnologías de red y paralelismo para ejecutar tareas de manera eficiente entre varios equipos. A continuación, se describen los componentes tecnológicos clave empleados en este proyecto:
 
 - **Lenguaje y procesamiento**  

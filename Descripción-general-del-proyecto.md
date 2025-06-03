@@ -11,7 +11,7 @@ El objetivo funcional del sistema es aplicar transformaciones de imagen de forma
 
 <table>
 <tr>
-<td width="600px">
+<td width="400px">
 <img src="https://github.com/user-attachments/assets/ef3c7cf9-b2b8-47a0-a4c1-9c183e4414c8" width="400px">
 </td>
 <td>

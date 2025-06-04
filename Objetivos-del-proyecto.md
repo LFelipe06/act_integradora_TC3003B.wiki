@@ -1,4 +1,3 @@
-
 <table>
 <tr>
 <td width="380px">
@@ -10,7 +9,11 @@
 </tr>
 </table>
 
+## Técnicas de Paralelización
+
 El sistema busca aplicar técnicas avanzadas de paralelización combinando OpenMP (a nivel de hilos dentro de cada equipo) y MPI (a nivel de procesos entre diferentes nodos), con el fin de procesar grandes volúmenes de imágenes BMP de manera eficiente. Las tareas de procesamiento incluyen conversión a escala de grises, reflejos horizontales y verticales, y aplicación de filtros de desenfoque mediante convolución.
+
+## Interfaz y Evaluación Comparativa
 
 <table>
 <tr>
@@ -27,5 +30,3 @@ El sistema busca aplicar técnicas avanzadas de paralelización combinando OpenM
   </td>
 </tr>
 </table>
-
-

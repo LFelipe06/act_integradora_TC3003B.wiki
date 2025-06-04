@@ -26,7 +26,9 @@ La ejecución fue completamente autónoma desde la interfaz gráfica del sistema
 Estos resultados respaldan la viabilidad del enfoque propuesto para tareas intensivas de procesamiento gráfico en entornos distribuidos, con tiempos de respuesta significativamente menores frente a implementaciones secuenciales o centralizadas.
 
 ## Comparativa de consumos AWS vs Cluster local
+
 ### Equipos computacionales
+
 ### Especificaciones técnicas de los equipos comparados
 
 | Modelo                          | Procesador              | Memoria RAM | Almacenamiento | GPU         | Sistema Operativo |
@@ -36,9 +38,8 @@ Estos resultados respaldan la viabilidad del enfoque propuesto para tareas inten
 | Xtreme PC Gaming Dragonfly      | AMD Ryzen 5 8500G       | 32 GB       | 1 TB SSD       | Integrada   | Windows 11 Prueba  |
 
 > *La GPU NVIDIA T400 en la ThinkStation permite aceleración por hardware para tareas gráficas y procesamiento paralelo.*
-### Consumo energético estimado para 3 computadoras
 
-A continuación se presenta una comparativa del consumo anual y el costo estimado de operar un clúster con 3 computadoras de cada uno de los siguientes modelos:
+### Consumo energético estimado para 3 computadoras
 
 | Modelo                           | Consumo anual total (kWh) | Costo anual estimado (MXN) |
 |----------------------------------|----------------------------|-----------------------------|
@@ -50,3 +51,52 @@ A continuación se presenta una comparativa del consumo anual y el costo estimad
 > - Se asume un uso de 8 horas diarias, 5 días a la semana, durante 12 meses.
 > - El costo se calculó con base en tarifas residenciales: $0.472 MXN por kWh (consumo básico).
 
+---
+
+### Comparación de costos totales: Equipos Locales vs AWS
+
+**Periodo de referencia:** 1 año (8 horas/día, 5 días a la semana ≈ 2080 h/año)
+
+#### Lenovo ThinkStation P3 Tiny
+- **Precio unitario:** $22,899 MXN  
+- **Total (3 equipos):** $68,697 MXN  
+- **Costo eléctrico anual:** $574.01 MXN  
+- **Costo total estimado (a 1 año):** $69,271 MXN
+
+#### Mini PC Lanix Titan Mini
+- **Precio unitario:** $7,899 MXN  
+- **Total (3 equipos):** $23,697 MXN  
+- **Costo eléctrico anual:** $186.94 MXN  
+- **Costo total estimado (a 1 año):** $23,884 MXN
+
+#### Xtreme PC Gaming Dragonfly
+- **Precio unitario:** $17,799 MXN  
+- **Total (3 equipos):** $53,397 MXN  
+- **Costo eléctrico anual:** $638.52 MXN  
+- **Costo total estimado (a 1 año):** $54,036 MXN
+
+---
+
+### AWS EC2 m6a.xlarge (x3 instancias)
+
+- **CPU:** 4 vCPUs (AMD EPYC)  
+- **RAM:** 16 GiB  
+- **Precio por hora (on-demand):** $0.0816 USD ≈ $1.47 MXN  
+- **Horas anuales estimadas:** 2080  
+- **Costo anual por instancia:** $3,057.60 MXN  
+- **Costo anual total (3 instancias):** **$9,172.80 MXN**
+
+> *La instancia m6a.xlarge fue seleccionada por su equilibrio en cómputo y memoria, similar al rendimiento promedio de las tres computadoras físicas analizadas (4 vCPUs, 16GB RAM), siendo ideal para tareas CPU-bound sin GPU.*
+
+---
+
+### Comparación final
+
+| Plataforma                      | Costo inicial (MXN) | Costo eléctrico anual (MXN) | Costo total estimado (1 año) |
+|--------------------------------|----------------------|------------------------------|-------------------------------|
+| Lenovo ThinkStation P3 Tiny    | $68,697              | $574.01                      | $69,271                       |
+| Mini PC Lanix Titan Mini       | $23,697              | $186.94                      | $23,884                       |
+| Xtreme PC Gaming Dragonfly     | $53,397              | $638.52                      | $54,036                       |
+| AWS EC2 m6a.xlarge (x3 inst.)  | $0                   | $0                           | **$9,172.80**                 |
+
+> 💡 **Conclusión**: AWS resulta más barato en el corto plazo (1 año), especialmente sin inversión inicial. Sin embargo, a mediano-largo plazo, el uso de hardware propio puede ser más rentable, siempre que el equipo se mantenga en condiciones operativas y con tareas constantes.

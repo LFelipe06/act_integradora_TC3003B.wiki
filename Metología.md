@@ -42,16 +42,57 @@ int parse_config(Config *cfg, const char *filename) {
     ...
 }
 ```
-
-## Entradas y condiciones de operación
-
-Las entradas del sistema consisten en una carpeta con imágenes BMP y el archivo `config.txt`. Este archivo especifica:
-
-- El número total de imágenes
-- El tipo de transformaciones a aplicar (escala de grises, volteo, desenfoque)
-- El tamaño del kernel de desenfoque (en caso de ser necesario)
-
 El sistema asume que todos los nodos del clúster están conectados correctamente por red, que tienen montado el directorio compartido mediante NFS, y que las claves SSH permiten ejecución remota sin intervención del usuario. Asimismo, los nodos deben contar con las bibliotecas necesarias para ejecutar código OpenMP y MPI, así como con acceso de escritura al sistema de archivos compartido.
+
+
+## Funciones principales de procesamiento de imagen
+
+El sistema implementa seis funciones principales para la transformación de imágenes BMP. A continuación se describen con su operación clave:
+
+### 1. Escala de grises (`gray_img`)
+Convierte una imagen RGB a escala de grises mediante ponderación perceptual.
+
+```c
+pixel = 0.21 * r + 0.72 * g + 0.07 * b;
+```
+### 2. Inversión horizontal en escala de grises (inv_img_grey_horizontal)
+Voltea horizontalmente una imagen en escala de grises, procesando el arreglo en orden inverso.
+
+```c
+fputc(arr_in[(ancho * alto) - i - 1], outputImage);
+```
+
+### 3. Inversión vertical en escala de grises (inv_img_grey_vertical)
+Refleja verticalmente una imagen en escala de grises invirtiendo las posiciones horizontales por fila.
+```c
+int flipped_pos = y * ancho + (ancho - 1 - x);
+fputc(arr_in[flipped_pos], outputImage);
+```
+### 4. Inversión horizontal en color (inv_img_color_horizontal)
+Voltea horizontalmente una imagen RGB, separando y procesando cada canal por separado.
+```c
+fputc(arr_in_b[(ancho * alto) - i - 1], outputImage);
+fputc(arr_in_g[(ancho * alto) - i - 1], outputImage);
+fputc(arr_in_r[(ancho * alto) - i - 1], outputImage);
+```
+
+### 5. Inversión vertical en color (inv_img_color_vertical)
+Refleja una imagen RGB en el eje vertical, reorganizando cada canal en base a su posición horizontal.
+```c
+int flipped_pos = y * ancho + (ancho - 1 - x);
+fputc(arr_in_b[flipped_pos], outputImage);
+fputc(arr_in_g[flipped_pos], outputImage);
+fputc(arr_in_r[flipped_pos], outputImage);
+```
+
+### 6. Desenfoque (desenfoque)
+Aplica un desenfoque a la imagen en dos etapas (horizontal y vertical), usando un kernel cuadrado.
+```c
+// Desenfoque horizontal
+sumB += input_rows[y][idx + 0];
+// Desenfoque vertical
+sumB += temp_rows[ny][idx + 0];
+```
 
 ## Salidas esperadas
 

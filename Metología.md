@@ -30,6 +30,9 @@ omp_set_num_threads(18);
 
 ## Lectura de configuración
 
+Esta función toma el archivo `config.txt` generado por la GUI y lo traduce a una estructura `Config` usada durante la ejecución.
+
+
 ```c
 int parse_config(Config *cfg, const char *filename) {
     FILE *file = fopen(filename, "r");
@@ -39,8 +42,6 @@ int parse_config(Config *cfg, const char *filename) {
     ...
 }
 ```
-
-Esta función toma el archivo `config.txt` generado por la GUI y lo traduce a una estructura `Config` usada durante la ejecución.
 
 ## Entradas y condiciones de operación
 

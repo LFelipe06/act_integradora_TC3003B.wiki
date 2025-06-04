@@ -2,41 +2,54 @@ Para validar la efectividad del sistema distribuido desarrollado, se llevaron a 
 
 ## Comparación con resultados esperados
 
-El sistema fue probado con imágenes de resolución 4928x3264 píxeles en formato RGB, lo que representa aproximadamente 48 MB por imagen. En pruebas realizadas con la aplicación de efectos múltiples, incluyendo desenfoque con kernels de gran tamaño, se observaron los siguientes resultados:
+El sistema fue probado con imágenes de resolución 4928x3264 píxeles en formato RGB, lo que representa aproximadamente 48 MB por imagen. En pruebas realizadas con la aplicación de efectos múltiples, incluyendo desenfoque con kernels de gran tamaño, se observaron los siguientes resultados estimados:
 
-- **Tiempo total de ejecución:** 81.37 segundos
-- **Número estimado de instrucciones ejecutadas:** 9,651,006,000
-- **MIPS alcanzados:** 118.92
-- **Tasa de procesamiento:** 43.72 MB/s
+- **Tiempo total de ejecución estimado:** 81.37 segundos  
+- **Número estimado de instrucciones ejecutadas:** 9,651,006,000  
+- **MIPS alcanzados:** 118.92  
+- **Tasa de procesamiento estimada:** 43.72 MB/s  
 
-Estos valores son consistentes con los estimados teóricos esperados para una carga distribuida entre tres nodos con cuatro núcleos por máquina, confirmando que el sistema aprovecha adecuadamente los recursos disponibles tanto a nivel de hardware como de software.
+Estos valores se proyectaron como referencia teórica para una carga distribuida entre tres nodos con múltiples núcleos por máquina.
+
+---
 
 ## Justificación de Resultados Esperados
 
 Antes de ejecutar las pruebas reales del sistema distribuido, se establecieron estimaciones teóricas de rendimiento basadas en las especificaciones del clúster:
 
-- **Configuración del clúster:** 3 nodos físicos, cada uno con CPU de 4 núcleos y 8 GB de RAM, sin GPU dedicada.
-- **Conectividad:** red Wi-Fi local, sistema de archivos compartido mediante NFS.
-- **Imagen de prueba:** resolución 4928×3264 píxeles en formato RGB (~48 MB por imagen).
-- **Operaciones aplicadas:** desenfoque (convolución), reflejos, escala de grises.
+### Especificaciones reales del clúster
+
+| Integrante                  | Núcleos | Threads | Frecuencia (GHz) | RAM   | Sistema Operativo     |
+|----------------------------|---------|---------|------------------|-------|------------------------|
+| Emilio Flamenco Andrade    | 10      | 16      | 2.4              | 16 GB | Windows 11             |
+| Luis Felipe Hernández      | 8       | 8       | 3.5              | 8 GB  | macOS Sequoia 15.4.1   |
+| Erwin Porras Guerra        | 8       | 16      | 3.2              | 16 GB | Windows 11             |
+
+> Total: **26 núcleos**, **40 hilos**, con frecuencias entre **2.4 y 3.5 GHz**.
 
 ### Estimación teórica
 
-Se proyectó que cada nodo alcanzaría aproximadamente **120 MIPS**, lo cual permitiría un procesamiento combinado de alto rendimiento si se lograba una paralelización efectiva. Bajo este supuesto:
+- **Instrucciones estimadas:** 9,651,006,000 por imagen  
+- **Tiempo estimado de ejecución:** ~81 segundos  
+- **MIPS teóricos combinados:** ~118.92  
+- **Tasa de procesamiento estimada:** ~43.72 MB/s  
 
-- **Instrucciones estimadas:** 9,651,006,000 por imagen.
-- **Tiempo estimado de ejecución:** ~81 segundos.
-- **MIPS teóricos combinados:** ~118.92.
-- **Tasa de procesamiento estimada:** ~43.72 MB/s.
+Estas estimaciones se fundamentaron en benchmarks de CPUs modernas, el tamaño de las imágenes y una media de 20 instrucciones por operación aritmética.
 
-### Fundamento de los cálculos
+---
 
-Estas estimaciones se basaron en:
+## Resultados Reales Obtenidos
 
-- Un promedio de 20 instrucciones de bajo nivel por operación aritmética básica (suma, multiplicación, acceso a memoria).
-- El número total de píxeles por imagen (16 MP) y profundidad de color (3 bytes por píxel).
-- Comparación con benchmarks de CPUs como Intel Core i7 y AMD Ryzen 5.
-- La estructura híbrida de ejecución con OpenMP (multihilos por nodo) y MPI (procesos distribuidos entre nodos).
+Se realizaron ejecuciones distribuidas reales en los tres nodos, obteniendo los siguientes promedios:
+
+- **Tiempo de ejecución promedio:** 10,162.6 segundos  
+- **Instrucciones ejecutadas:** 579,060,360,000  
+- **MIPS reales promedio:** 56.98  
+- **Tasa de procesamiento real:** 2.71 MB/s  
+
+> A pesar del poder de cómputo de los nodos, el sistema fue limitado por factores como latencia de red (WiFi), sincronización de procesos y uso compartido de disco por NFS.
+
+---
 
 ### Propósito del análisis
 

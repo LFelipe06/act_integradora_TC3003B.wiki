@@ -17,3 +17,8 @@ Desde el nodo master, navega al directorio compartido donde se encuentra el cód
 
 ```bash
 mpicc -fopenmp tester.c -o tester
+
+## Ejecución de la UI
+Desde el nodo master, navega al directorio compartido donde se encuentra el código funete. Ejecuta:
+```bash
+python3 GUI.py

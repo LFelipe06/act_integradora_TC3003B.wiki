@@ -11,6 +11,40 @@ El sistema fue probado con imágenes de resolución 4928x3264 píxeles en format
 
 Estos valores son consistentes con los estimados teóricos esperados para una carga distribuida entre tres nodos con cuatro núcleos por máquina, confirmando que el sistema aprovecha adecuadamente los recursos disponibles tanto a nivel de hardware como de software.
 
+## Justificación de Resultados Esperados
+
+Antes de ejecutar las pruebas reales del sistema distribuido, se establecieron estimaciones teóricas de rendimiento basadas en las especificaciones del clúster:
+
+- **Configuración del clúster:** 3 nodos físicos, cada uno con CPU de 4 núcleos y 8 GB de RAM, sin GPU dedicada.
+- **Conectividad:** red Wi-Fi local, sistema de archivos compartido mediante NFS.
+- **Imagen de prueba:** resolución 4928×3264 píxeles en formato RGB (~48 MB por imagen).
+- **Operaciones aplicadas:** desenfoque (convolución), reflejos, escala de grises.
+
+### Estimación teórica
+
+Se proyectó que cada nodo alcanzaría aproximadamente **120 MIPS**, lo cual permitiría un procesamiento combinado de alto rendimiento si se lograba una paralelización efectiva. Bajo este supuesto:
+
+- **Instrucciones estimadas:** 9,651,006,000 por imagen.
+- **Tiempo estimado de ejecución:** ~81 segundos.
+- **MIPS teóricos combinados:** ~118.92.
+- **Tasa de procesamiento estimada:** ~43.72 MB/s.
+
+### Fundamento de los cálculos
+
+Estas estimaciones se basaron en:
+
+- Un promedio de 20 instrucciones de bajo nivel por operación aritmética básica (suma, multiplicación, acceso a memoria).
+- El número total de píxeles por imagen (16 MP) y profundidad de color (3 bytes por píxel).
+- Comparación con benchmarks de CPUs como Intel Core i7 y AMD Ryzen 5.
+- La estructura híbrida de ejecución con OpenMP (multihilos por nodo) y MPI (procesos distribuidos entre nodos).
+
+### Propósito del análisis
+
+El objetivo de este análisis fue establecer una **línea base de referencia** para evaluar la eficiencia del sistema al ejecutar las tareas. Posteriormente, los valores reales recolectados se compararon con estas proyecciones para identificar cuellos de botella, evaluar el aprovechamiento del paralelismo y validar la arquitectura propuesta.
+
+> Las posibles desviaciones entre lo estimado y lo observado pueden explicarse por latencias de red, acceso concurrente a disco, sincronización entre procesos y sobrecarga del sistema operativo.
+
+
 ## Estimación de métricas y calibración
 
 Para calcular el número total de instrucciones, se estimó un promedio de 20 instrucciones de bajo nivel por operación aritmética básica (como suma, multiplicación, acceso a memoria), lo cual es una práctica común cuando no se dispone de herramientas precisas de conteo de instrucciones. Aunque se trata de una estimación, el enfoque permite comparar consistentemente distintos escenarios bajo las mismas condiciones.

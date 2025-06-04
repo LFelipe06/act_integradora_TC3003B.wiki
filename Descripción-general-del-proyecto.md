@@ -1,8 +1,14 @@
 # Descripción General
 
+## Arquitectura del sistema
+
 Este proyecto desarrolla un sistema distribuido para el procesamiento automatizado de imágenes en formato BMP, diseñado para ejecutarse sobre un clúster de computadoras interconectadas a través de una red local. La arquitectura del sistema sigue el modelo maestro-esclavo, en el cual una computadora actúa como nodo coordinador (master) y otras dos funcionan como nodos de ejecución (slaves). La infraestructura del clúster se apoya en servicios como NFS (para el sistema de archivos compartido) y SSH (para la ejecución remota sin contraseña), siguiendo la metodología recomendada por la comunidad de Ubuntu para la configuración de entornos con MPICH.
 
+## Funcionalidad del sistema
+
 El objetivo funcional del sistema es aplicar transformaciones de imagen de forma masivamente paralela. Las operaciones implementadas incluyen conversión a escala de grises, reflejos horizontales y verticales tanto a color como en grises, y desenfoque basado en convolución con kernel de tamaño ajustable. Estas transformaciones, desarrolladas en lenguaje C, son altamente demandantes a nivel de procesamiento, por lo que se dividieron estratégicamente para ser ejecutadas en paralelo a través de múltiples hilos (OpenMP) y múltiples procesos distribuidos (MPI).
+
+## Flujo de procesamiento distribuido
 
 <table>
 <tr>
@@ -16,6 +22,8 @@ Cada nodo procesa un subconjunto de las imágenes, y dentro de cada nodo, los hi
 </td>
 </tr>
 </table>
+
+## Valor educativo del sistema
 
 <table>
 <tr>

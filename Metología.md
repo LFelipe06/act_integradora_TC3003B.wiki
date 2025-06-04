@@ -8,6 +8,40 @@ A continuación, se lanza la ejecución del binario principal (`tester`), previa
 
 Dentro de cada nodo, se activa la paralelización interna a través de OpenMP, distribuyendo la carga de cada imagen entre múltiples hilos. Esta combinación de paralelismo a nivel de hilos (intra-nodo) y procesos (inter-nodo) permite maximizar el aprovechamiento de los recursos computacionales disponibles.
 
+### Ejemplo de ejecución paralela
+
+```c
+omp_set_num_threads(18);
+#pragma omp parallel
+{
+  #pragma omp sections
+  {
+    #pragma omp section
+    if (cfg.gray_flip_h && myrank == 0) {
+        for (int i = block1_start; i <= block1_end; i++) {
+            ...
+            inv_img_grey_horizontal(out_file, in_file);
+        }
+    }
+    ...
+  }
+}
+```
+
+## Lectura de configuración
+
+```c
+int parse_config(Config *cfg, const char *filename) {
+    FILE *file = fopen(filename, "r");
+    if (!file) return 0;
+    ...
+    else if (strcmp(key, "total_imgs") == 0) cfg->total_imgs = atoi(value);
+    ...
+}
+```
+
+Esta función toma el archivo `config.txt` generado por la GUI y lo traduce a una estructura `Config` usada durante la ejecución.
+
 ## Entradas y condiciones de operación
 
 Las entradas del sistema consisten en una carpeta con imágenes BMP y el archivo `config.txt`. Este archivo especifica:

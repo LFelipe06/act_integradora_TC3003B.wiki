@@ -1,5 +1,3 @@
-# Descripción General
-
 ## Arquitectura del sistema
 
 Este proyecto desarrolla un sistema distribuido para el procesamiento automatizado de imágenes en formato BMP, diseñado para ejecutarse sobre un clúster de computadoras interconectadas a través de una red local. La arquitectura del sistema sigue el modelo maestro-esclavo, en el cual una computadora actúa como nodo coordinador (master) y otras dos funcionan como nodos de ejecución (slaves). La infraestructura del clúster se apoya en servicios como NFS (para el sistema de archivos compartido) y SSH (para la ejecución remota sin contraseña), siguiendo la metodología recomendada por la comunidad de Ubuntu para la configuración de entornos con MPICH.
